@@ -1,0 +1,9 @@
+/rm_auto_record:
+  ros__parameters:
+    uri: "/home/cyy/rm_shaobing_vision-master"
+    topic_name:
+    - "/image_raw"
+    - "/camera_info"
+    topic_type:
+    - "sensor_msgs/msg/CompressedImage"
+    - "sensor_msgs/msg/CameraInfo"

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<robot name="rm_gimbal"
+  xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <link name="world" />
+  <link name="odom" />
+
+  <joint name="world_joint" type="fixed">
+    <origin xyz = "0 0 0"/>
+    <parent link="world" />
+    <child link="odom" />
+  </joint>
+  
+  <link name="gimbal_link" /> 
+
+  <joint name="gimbal_joint" type="fixed">
+    <origin xyz = "0 0 -0.20"/>
+    <parent link="odom" />
+    <child link="gimbal_link" />
+  </joint>
+
+  <link name="camera_link" />
+
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="$(arg xyz)" rpy="$(arg rpy)" />
+    <parent link="gimbal_link" />
+    <child link="camera_link" />
+    <!-- <axis xyz="0 1 1"/>
+    <limit effort="10.0" velocity="1.0" lower="-1.57" upper="1.57"/> -->
+  </joint>
+
+  <link name="camera_optical_frame" />
+
+  <joint name="camera_optical_joint" type="fixed">
+    <origin xyz="0 0 -0.05539" rpy="${-pi/2} 0 ${-pi/2}" />
+    <parent link="camera_link" />
+    <child link="camera_optical_frame" />
+    <!-- <axis xyz="0 1 0"/> -->
+    <!-- <limit effort="10.0" velocity="1.0" lower="-1.57" upper="1.57"/> -->
+  </joint>
+
+</robot>
